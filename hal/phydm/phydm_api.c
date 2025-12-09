@@ -1145,7 +1145,7 @@ phydm_set_bb_txagc_offset(
 	
 	#if	ODM_IC_11N_SERIES_SUPPORT
 	if (dm->support_ic_type & ODM_IC_11N_SERIES) {
-		if (power_offset > -8 || power_offset < 7) {
+		if (power_offset > -8 && power_offset < 7) {
 			if (add_half_db)
 				power_idx += 1;
 

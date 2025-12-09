@@ -12,12 +12,19 @@
  * more details.
  *
  *****************************************************************************/
-
+/*int MODULE_IMPORT_NS(int VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+int MODULE_IMPORT_NS(int VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver); */
 
 #define _OSDEP_SERVICE_C_
 
+#include <linux/kernel.h>
 #include <drv_types.h>
-
+#include <linux/fs.h>
+#include <linux/uaccess.h>
+#include <linux/slab.h>
+#include <linux/kernel_read_file.h>
+#include <linux/syscalls.h>
+#include <linux/fdtable.h>
 #define RT_TAG	'1178'
 
 #ifdef DBG_MEMORY_LEAK
@@ -2056,6 +2063,8 @@ inline bool ATOMIC_INC_UNLESS(ATOMIC_T *v, int u)
 * @param mode please refer to linux document
 * @return Linux specific error code
 */
+ MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+
 static int openFile(struct file **fpp, const char *path, int flag, int mode)
 {
 	struct file *fp;

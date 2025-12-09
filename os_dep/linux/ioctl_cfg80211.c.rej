@@ -1,0 +1,30 @@
+--- drivers/net/wireless/realtek/rtl8188eus/os_dep/linux/ioctl_cfg80211.c
++++ drivers/net/wireless/realtek/rtl8188eus/os_dep/linux/ioctl_cfg80211.c
+@@ -5070,7 +5070,7 @@ static int cfg80211_rtw_add_key(struct wiphy *wiphy, struct net_device *ndev, i
+ 	return 0;
+ }
+ 
+-static int cfg80211_rtw_add_key(struct wiphy *wiphy, struct net_device *ndev, int key_idx, bool pairwise, const u8 *mac_addr, struct key_params *params)
++static int cfg80211_rtw_add_key(struct wiphy *wiphy, struct net_device *ndev, u8 key_idx, bool pairwise, const u8 *mac_addr, struct key_params *params)
+ {
+ 	_adapter *adapter = (_adapter *)rtw_netdev_priv(ndev);
+ 
+@@ -5079,14 +5079,14 @@ static int cfg80211_rtw_add_key(struct wiphy *wiphy, struct net_device *ndev, i
+ #endif
+ 
+-	return rtw_add_key(adapter->psecuritypriv, adapter, key_idx, pairwise, mac_addr, params);
++	return rtw_add_key(adapter->psecuritypriv, adapter, (int)key_idx, pairwise, mac_addr, params);
+ }
+ 
+-static int cfg80211_rtw_get_key(struct wiphy *wiphy, struct net_device *ndev, int key_idx, bool pairwise, const u8 *mac_addr, void *cookie,
++static int cfg80211_rtw_get_key(struct wiphy *wiphy, struct net_device *ndev, u8 key_idx, bool pairwise, const u8 *mac_addr, void *cookie,
+ 				void (*callback)(void *cookie, struct key_params*))
+ {
+ 	_adapter *adapter = (_adapter *)rtw_netdev_priv(ndev);
+-	return rtw_get_key(adapter->psecuritypriv, adapter, key_idx, pairwise, mac_addr, cookie, callback);
++	return rtw_get_key(adapter->psecuritypriv, adapter, (int)key_idx, pairwise, mac_addr, cookie, callback);
+ }
+ 
+-static int cfg80211_rtw_del_key(struct wiphy *wiphy, struct net_device *ndev, int key_idx, bool pairwise, const u8 *mac_addr)
++static int cfg80211_rtw_del_key(struct wiphy *wiphy, struct net_device *ndev, u8 key_idx, bool pairwise, const u8 *mac_addr)
+ {

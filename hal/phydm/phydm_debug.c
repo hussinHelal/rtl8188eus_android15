@@ -887,7 +887,7 @@ phydm_bb_debug_info(
 		else if (*dm->band_width == CHANNEL_WIDTH_40)
 			factor = "128/108";
 		else if (*dm->band_width == CHANNEL_WIDTH_20) {
-			if (rx_ht != 2 || rx_ht != 1)
+			if (rx_ht != 2 && rx_ht != 1)
 				factor = "64/52";	/*HT or VHT*/
 			else
 				factor = "64/48";	/*legacy*/
