@@ -83,3 +83,4 @@ Alfa Networks - https://www.alfa.com.tw<br>
 aircrack-ng.  - https://www.aircrack-ng.org<br>
 <br>
 And all those who may be using or contributing to it of anykind. Thanks!<br>
+# rtl8188eus_android15
